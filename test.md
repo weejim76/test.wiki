@@ -70,8 +70,7 @@ While 1
 			EndIf
 
 		Case $hClear
-			GUICtrlSetData($hInput, "")
-			InitTitles()
+			clearInputAndReInit()
 
 		Case $hENTER
 			If _GUICtrlListBox_GetCount($hList) == 1 Then
@@ -84,7 +83,7 @@ While 1
 				$iCurrIndex = -1
 				_GUICtrlListBox_SetCurSel($hList, $iCurrIndex)
 			EndIf
-
+			clearInputAndReInit()
 	EndSwitch
 
 	; If input has changed, refill list with matching items
@@ -149,4 +148,9 @@ EndFunc   ;==>EnsureSingleton
 Func FocusWin($winTitle)
 	WinActivate($winTitle)
 ;	Exit 0
+EndFunc
+
+Func clearInputAndReInit()
+	GUICtrlSetData($hInput, "")
+	InitTitles()
 EndFunc
