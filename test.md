@@ -3,6 +3,8 @@
 #include <GuiListBox.au3>
 #include <Misc.au3>
 
+Opt("WinTitleMatchMode", 2)
+
 Global $hGUI, $hInput, $hList, $sPartialData
 Global $titles[0]
 Global $handles[0]
