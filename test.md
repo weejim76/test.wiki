@@ -6,10 +6,18 @@
 Global $hGUI, $hInput, $hList, $sPartialData
 Global $titles[0]
 Global $handles[0]
+Global $sData = ""
 
 
-EnsureSingleton()
-$hGUI = GUICreate("focusWin", 200, 400)
+;EnsureSingleton()
+Dim $handle = WinActivate("zFocusWin")
+;MsgBox(0, "handle: ", $handle)
+If ($handle<>0) Then  ; an instance of focusWin is running,
+;	MsgBox(0, "Exiting", "exiting")
+	Exit(0)
+EndIf
+
+$hGUI = GUICreate("zFocusWin", 200, 400)
 $hInput = GUICtrlCreateInput("", 5, 5, 190, 20)
 $hList = GUICtrlCreateList("", 5, 30, 190, 325, BitOR(0x00100000, 0x00200000))
 
@@ -61,15 +69,15 @@ While 1
 
 		Case $hClear
 			GUICtrlSetData($hInput, "")
+			InitTitles()
 
 		Case $hENTER
 			If _GUICtrlListBox_GetCount($hList) == 1 Then
 				$sText = _GUICtrlListBox_GetText($hList, 0)
-				WinActivate($sText)
+				FocusWin($sText)
 			ElseIf $iCurrIndex <> -1 Then
 				$sText = _GUICtrlListBox_GetText($hList, $iCurrIndex)
-				WinActivate($sText)
-
+				FocusWin($sText)
 				GUICtrlSetData($hInput, $sText)
 				$iCurrIndex = -1
 				_GUICtrlListBox_SetCurSel($hList, $iCurrIndex)
@@ -135,3 +143,8 @@ Func EnsureSingleton()
 		Exit
 	EndIf
 EndFunc   ;==>EnsureSingleton
+
+Func FocusWin($winTitle)
+	WinActivate($winTitle)
+;	Exit 0
+EndFunc
